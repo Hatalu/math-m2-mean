@@ -89,15 +89,17 @@ body.screen { height: 100vh; overflow: hidden; display: flex; flex-direction: co
 .deco { position: absolute; pointer-events: none; filter: drop-shadow(0 6px 6px rgba(0,0,0,.18)); }
 @media (max-width: 800px) { .deco.hide-sm { display: none; } }
 
-/* Worksheet previews: pages side by side, sized to fit one screen */
-.sheets { flex: 1; min-height: 0; display: flex; justify-content: center; gap: 3vw; }
-.sheet { margin: 0; min-height: 0; display: flex; flex-direction: column; align-items: center; gap: 1.4vh; padding: 2vh 18px;
+/* Worksheet previews: large pages stacked, page scrolls */
+.scroll .wrap { position: relative; max-width: 900px; margin: 0 auto; padding: 24px 20px 60px; }
+.scroll h1 { text-align: center; font-size: clamp(1.6rem, 4vw, 2.8rem); margin: 0 0 32px; }
+.scroll h1 span { background: var(--yellow); padding: 0 .5em; display: inline-block; transform: rotate(-1.5deg); box-shadow: var(--shadow); }
+.sheets { display: flex; flex-direction: column; align-items: center; gap: 40px; }
+.sheet { margin: 0; width: 100%; max-width: 760px; display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 22px 24px;
   border-top: 10px solid var(--c); }
-.sheet .shot { flex: 1; min-height: 0; display: block; aspect-ratio: 210 / 297; transition: transform .2s; }
-.sheet .shot:hover { transform: scale(1.03); }
-.sheet img { width: 100%; height: 100%; object-fit: contain; display: block; box-shadow: var(--shadow); }
-.sheet figcaption { font-family: 'Mitr'; font-size: clamp(.9rem, 2.4vh, 1.25rem); text-align: center; }
-.sheet .btn { font-size: clamp(.85rem, 2.2vh, 1.15rem); }
+.sheet .shot { display: block; width: 100%; transition: transform .2s; }
+.sheet .shot:hover { transform: scale(1.02); }
+.sheet img { width: 100%; height: auto; display: block; box-shadow: var(--shadow); }
+.sheet figcaption { font-family: 'Mitr'; font-size: 1.3rem; text-align: center; }
 
 /* Paper confetti strip used as a decorative top border */
 .bunting {
