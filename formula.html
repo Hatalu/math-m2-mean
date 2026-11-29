@@ -8,24 +8,17 @@
 <style>
   body.screen { background: url(img/formula-bg.jpg) center / cover no-repeat, var(--paper); }
   .board { position: relative; flex: 1; min-height: 0; display: grid; place-items: center; }
-  .card { width: min(1100px, 92%); padding: 4vh 4vw 3.5vh; background: #fff; text-align: center;
+  .card { width: min(1100px, 92%); padding: 7vh 4vw; background: #fff; text-align: center;
     border-top: 12px solid var(--teal); animation: rise .8s cubic-bezier(.3, 1.4, .5, 1) both .3s; }
   .row { display: flex; align-items: center; justify-content: center; gap: 1.6vw; font-family: 'Mitr'; color: var(--ink);
     animation: pop .6s cubic-bezier(.3, 1.6, .5, 1) both var(--d); }
-  .row.words { font-size: clamp(1.1rem, 4.2vh, 2.4rem); }
-  .row.symbols { font-size: clamp(1.4rem, 7vh, 4rem); margin-top: 3vh; }
+  .row.words { font-size: clamp(1.4rem, 7vh, 4.2rem); }
   .eq { color: var(--pink); font-weight: 600; }
   .lhs { padding: .1em .45em; border-radius: 10px; color: #fff; background: var(--purple); transform: rotate(-2deg); box-shadow: 0 4px 0 rgba(0,0,0,.15); }
   .frac { display: inline-flex; flex-direction: column; align-items: stretch; text-align: center; }
   .frac > span { padding: .1em .5em; }
   .frac > .top { border-bottom: .12em solid var(--ink); color: var(--orange); }
   .frac > .bot { color: var(--teal); }
-  .bar { position: relative; display: inline-block; }
-  .bar::before { content: ''; position: absolute; left: .05em; right: .05em; top: .12em; border-top: .08em solid currentColor; }
-  sub { font-size: .55em; }
-  .legend { display: flex; justify-content: center; flex-wrap: wrap; gap: 1.2vh 2vw; margin-top: 3.5vh; font-size: clamp(.95rem, 2.8vh, 1.45rem); }
-  .legend span { padding: .3em .9em; border-radius: 999px; background: var(--t); animation: pop .5s cubic-bezier(.3, 1.6, .5, 1) both var(--d); }
-  .legend b { font-family: 'Mitr'; color: var(--c); }
   .ex-btn { position: absolute; right: 2.5vw; bottom: 2.2vh; z-index: 5; font-size: clamp(1.1rem, 3.4vh, 1.9rem); padding: .45em 1.3em;
     transform: rotate(-3deg); animation: pop .5s cubic-bezier(.3, 1.8, .5, 1) both 2.2s, breathe 1.6s ease-in-out infinite alternate 2.7s; }
   .deco { animation: float 3s ease-in-out infinite alternate; }
@@ -52,15 +45,6 @@
       <div class="row words" style="--d:.9s">
         <span class="lhs">ค่าเฉลี่ยเลขคณิต</span><span class="eq">=</span>
         <span class="frac"><span class="top">ผลรวมของข้อมูลทั้งหมด</span><span class="bot">จำนวนข้อมูลทั้งหมด</span></span>
-      </div>
-      <div class="row symbols" style="--d:1.3s">
-        <span class="lhs"><span class="bar">x</span></span><span class="eq">=</span>
-        <span class="frac"><span class="top">x<sub>1</sub> + x<sub>2</sub> + x<sub>3</sub> + … + x<sub>N</sub></span><span class="bot">N</span></span>
-      </div>
-      <div class="legend">
-        <span style="--t:#ece7fc; --c:var(--purple); --d:1.7s"><b>x̄</b> แทน ค่าเฉลี่ยเลขคณิต</span>
-        <span style="--t:#fdebd8; --c:var(--orange); --d:1.85s"><b>x<sub>1</sub>, x<sub>2</sub>, …, x<sub>N</sub></b> แทน ข้อมูลแต่ละตัว</span>
-        <span style="--t:#ddf4f1; --c:var(--teal); --d:2s"><b>N</b> แทน จำนวนข้อมูลทั้งหมด</span>
       </div>
     </div>
     <img class="deco hide-sm" src="img/icons/ruler.png" alt="" style="width:110px; left:1%; bottom:4%; transform:rotate(-14deg)">
