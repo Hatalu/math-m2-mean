@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>บรรยากาศชั้นเรียน | ค่าเฉลี่ย ม.2</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  .scene-wrap { position: relative; flex: 1; min-height: 0; display: grid; grid-template-rows: minmax(0, 1fr); justify-items: center; align-items: center; }
+  .scene { max-width: 100%; max-height: 100%; display: block; border: 12px solid #fff; box-shadow: var(--shadow); transform: rotate(-1deg);
+    animation: in .9s cubic-bezier(.3, 1.4, .5, 1) both .3s; }
+  .tag { flex: none; align-self: center; margin-top: 2.2vh; font-size: clamp(1.1rem, 3.6vh, 2rem); transform: rotate(-1deg); box-shadow: var(--shadow);
+    animation: pop .6s cubic-bezier(.3, 1.6, .5, 1) both 1.2s, breathe 1.8s ease-in-out infinite alternate 1.8s; }
+  .deco { animation: float 3s ease-in-out infinite alternate; }
+  .deco:nth-of-type(even) { animation-delay: -1.5s; }
+  @keyframes in { from { transform: translateY(30vh) rotate(-6deg); opacity: 0; } to { transform: rotate(-1deg); opacity: 1; } }
+  @keyframes pop { from { transform: scale(0); } to { transform: rotate(-1deg) scale(1); } }
+  @keyframes breathe { from { transform: rotate(-1deg) scale(1); } to { transform: rotate(1deg) scale(1.05); } }
+  @keyframes float { from { translate: 0 0; } to { translate: 0 -12px; } }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style>
+</head>
+<body class="screen">
+<a class="btn back" href="ws-team.html">← ภารกิจนักสืบ</a>
+<div class="bunting"></div>
+<div class="wrap">
+  <img class="deco hide-sm" src="img/icons/rocket.png" alt="" style="width:110px; left:0; top:6px; transform:rotate(-10deg)">
+  <img class="deco hide-sm" src="img/icons/trophy.png" alt="" style="width:100px; right:10px; top:6px; transform:rotate(8deg)">
+
+  <h1><span>บรรยากาศชั้นเรียน</span></h1>
+
+  <div class="scene-wrap">
+    <img class="scene" src="img/classroom.jpg" alt="ภาพกระดาษตัดสีสดใส นักเรียนในชั้นเรียนตื่นเต้นช่วยกันสืบหาค่าเฉลี่ยจากข้อมูลบนกระดาน">
+    <img class="deco hide-sm" src="img/icons/books.png" alt="" style="width:100px; left:3%; bottom:3%; transform:rotate(-8deg)">
+    <img class="deco hide-sm" src="img/icons/puzzle.png" alt="" style="width:90px; right:3%; bottom:3%; transform:rotate(12deg)">
+  </div>
+
+  <div class="q tag">นักสืบข้อมูลพร้อมแล้ว! มาไขปริศนาค่าเฉลี่ยกันเถอะ</div>
+</div>
+</body>
+</html>
