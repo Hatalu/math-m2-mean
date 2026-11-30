@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ทดสอบความรู้ | ค่าเฉลี่ย ม.2</title>
+<link rel="stylesheet" href="style.css?v=20261130">
+<style>
+  /* ---- menu: 4 question cards ---- */
+  .menu { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(14px, 2.4vw, 34px); align-items: center; }
+  .qbtn { display: flex; flex-direction: column; align-items: center; gap: 2vh; padding: 3vh 12px 3.5vh; cursor: pointer;
+    border: 0; border-top: 12px solid var(--c); font: inherit; color: var(--ink);
+    transform: rotate(var(--gr)); animation: rise .7s cubic-bezier(.3, 1.4, .5, 1) both var(--d); transition: scale .15s; }
+  .qbtn:hover { scale: 1.05; }
+  .qbtn .badge { font-family: 'Mitr'; font-size: clamp(1.2rem, 4.2vh, 2.3rem); color: #fff; background: var(--c); padding: .15em .8em;
+    border-radius: 12px; box-shadow: 0 4px 0 rgba(0,0,0,.15); }
+  .qbtn img { width: 80%; max-height: 24vh; object-fit: contain; filter: drop-shadow(0 6px 5px rgba(0,0,0,.18));
+    animation: bob 2.6s ease-in-out infinite alternate calc(var(--d) + .7s); }
+  .qbtn .topic { font-family: 'Mitr'; font-size: clamp(1rem, 3vh, 1.6rem); text-align: center; }
+
+  /* ---- question view (fills the screen) ---- */
+  .view { position: fixed; inset: 0; z-index: 20; display: none; flex-direction: column;
+    background: radial-gradient(circle at 20% 10%, rgba(255,210,63,.35), transparent 40%),
+      radial-gradient(circle at 85% 90%, rgba(255,111,165,.3), transparent 45%), var(--paper); }
+  .view.open { display: flex; animation: zoomIn .45s cubic-bezier(.3, 1.3, .5, 1) both; }
+  .view .wrap { position: relative; flex: 1; min-height: 0; width: 100%; max-width: 1400px; margin: 0 auto;
+    padding: 1.5vh 24px 2.5vh; display: flex; flex-direction: column; }
+  .view h1 { margin-bottom: 1.6vh; }
+  .stem { flex: none; align-self: center; text-align: center; max-width: 1150px; padding: 1.4vh 2vw; margin-bottom: 2.2vh;
+    font-family: 'Mitr'; font-size: clamp(1rem, 3.6vh, 2rem); line-height: 1.35; background: #fff; border-left: 12px solid var(--c);
+    animation: pop .5s cubic-bezier(.3, 1.6, .5, 1) both .2s; }
+  .stem b { color: var(--c); }
+  .view .nums { margin-bottom: 2.4vh; gap: clamp(10px, 2.2vw, 40px); }
+  .view .num { width: var(--s); height: var(--s); font-size: calc(var(--s) * .55);
+    animation: pop .6s cubic-bezier(.3, 1.8, .5, 1) both var(--d), bobn 2.6s ease-in-out infinite alternate calc(var(--d) + .6s); }
+  .view .num small { font-size: .35em; margin-left: .1em; }
+  .scene-wrap { position: relative; flex: 1; min-height: 0; display: grid; grid-template-rows: minmax(0, 1fr); justify-items: center; align-items: center; }
+  .scene { max-width: 100%; max-height: 100%; display: block; border: 10px solid #fff; box-shadow: var(--shadow); transform: rotate(-1deg);
+    animation: in .7s cubic-bezier(.3, 1.4, .5, 1) both .4s; }
+  .ask { flex: none; align-self: center; margin-top: 2vh; font-size: clamp(1.1rem, 3.8vh, 2.1rem); box-shadow: var(--shadow);
+    animation: pop .5s cubic-bezier(.3, 1.8, .5, 1) both 1.2s, breathe 1.8s ease-in-out infinite alternate 1.7s; }
+  .close { position: fixed; top: 16px; left: 16px; z-index: 30; font-size: 1rem; padding: .5em 1em; background: var(--purple); }
+  .deco { animation: float 3s ease-in-out infinite alternate; }
+  .deco:nth-of-type(even) { animation-delay: -1.5s; }
+
+  @keyframes rise { from { transform: translateY(60vh) rotate(calc(var(--gr) * 8)); } to { transform: rotate(var(--gr)); } }
+  @keyframes bob { from { translate: 0 0; } to { translate: 0 -8px; } }
+  @keyframes pop { from { transform: scale(0) rotate(-30deg); } to { transform: scale(1) rotate(var(--rot, 0deg)); } }
+  @keyframes bobn { from { transform: rotate(var(--rot)) translateY(0); } to { transform: rotate(var(--rot)) translateY(-6px); } }
+  @keyframes in { from { transform: translateY(30vh) rotate(-6deg); opacity: 0; } to { transform: rotate(-1deg); opacity: 1; } }
+  @keyframes zoomIn { from { transform: scale(.4); opacity: 0; } to { transform: none; opacity: 1; } }
+  @keyframes breathe { from { transform: rotate(-2deg) scale(1); } to { transform: rotate(1deg) scale(1.05); } }
+  @keyframes float { from { translate: 0 0; } to { translate: 0 -10px; } }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style>
+</head>
+<body class="screen">
+<a class="btn back" href="index.html">← หน้าหลัก</a>
+<div class="bunting"></div>
+
+<div class="wrap">
+  <img class="deco hide-sm" src="img/icons/q-bulb.png" alt="" style="width:80px; left:10px; top:6px; transform:rotate(-10deg)">
+  <img class="deco hide-sm" src="img/icons/q-medal.png" alt="" style="width:80px; right:14px; top:4px; transform:rotate(8deg)">
+  <h1><span>ทดสอบความรู้</span></h1>
+  <section class="menu" id="menu"></section>
+</div>
+
+<div class="view" id="view" role="dialog" aria-modal="true">
+  <button class="btn close" id="close">← เลือกโจทย์</button>
+  <div class="bunting"></div>
+  <div class="wrap">
+    <h1><span id="vTitle"></span></h1>
+    <div class="stem paper" id="vStem"></div>
+    <div class="nums" id="vNums"></div>
+    <div class="scene-wrap">
+      <img class="scene" id="vImg" alt="">
+      <img class="deco hide-sm" src="img/icons/q-target.png" alt="" style="width:90px; left:3%; bottom:4%; transform:rotate(-12deg)">
+      <img class="deco hide-sm" src="img/icons/q-brain.png" alt="" style="width:110px; right:3%; bottom:6%; transform:rotate(10deg)">
+      <img class="deco hide-sm" src="img/icons/q-watch.png" alt="" style="width:80px; right:6%; top:2%; transform:rotate(-8deg)">
+    </div>
+    <div class="q ask">หาค่าเฉลี่ยเลขคณิตของข้อมูลชุดนี้</div>
+  </div>
+</div>
+
+<script>
+const COLORS = ['var(--pink)', 'var(--orange)', 'var(--teal)', 'var(--purple)', 'var(--blue)'];
+const QUIZ = [
+  { c: 'var(--pink)', icon: 'q-clipboard', topic: 'คะแนนสอบย่อย', img: 'quiz1.jpg', unit: '',
+    stem: 'คะแนนสอบย่อยวิชาคณิตศาสตร์ (เต็ม 10 คะแนน) ของนักเรียน <b>5 คน</b> เป็นดังนี้',
+    data: [7, 9, 6, 10, 8], alt: 'นักเรียนห้าคนชูกระดาษสอบย่อยในห้องเรียน' },
+  { c: 'var(--orange)', icon: 'q-book', topic: 'จำนวนหนังสือที่อ่าน', img: 'quiz2.jpg', unit: '',
+    stem: 'จำนวนหนังสือที่นักเรียน <b>6 คน</b> อ่านในเดือนนี้ (เล่ม) เป็นดังนี้',
+    data: [3, 5, 2, 6, 4, 4], alt: 'นักเรียนนั่งอ่านหนังสือในห้องสมุด' },
+  { c: 'var(--teal)', icon: 'q-sprout', topic: 'ความสูงต้นถั่ว', img: 'quiz3.jpg', unit: '',
+    stem: 'ความสูงของต้นถั่ว <b>4 ต้น</b> ในแปลงทดลอง (เซนติเมตร) เป็นดังนี้',
+    data: [12, 15, 9, 16], alt: 'นักเรียนวัดความสูงต้นถั่วในกระถาง' },
+  { c: 'var(--purple)', icon: 'q-juice', topic: 'ยอดขายน้ำผลไม้', img: 'quiz4.jpg', unit: '',
+    stem: 'จำนวนแก้วน้ำผลไม้ที่ร้านค้าในงานโรงเรียนขายได้ใน <b>7 วัน</b> (แก้ว) เป็นดังนี้',
+    data: [20, 25, 18, 30, 22, 27, 26], alt: 'ร้านน้ำผลไม้ในงานโรงเรียน มีนักเรียนต่อแถวซื้อ' },
+];
+
+document.getElementById('menu').innerHTML = QUIZ.map((q, i) => `
+  <button class="qbtn paper" data-i="${i}" style="--c:${q.c};--gr:${i % 2 ? 1 : -1}deg;--d:${0.2 + i * 0.15}s">
+    <span class="badge">โจทย์ที่ ${i + 1}</span>
+    <img src="img/icons/${q.icon}.png" alt="">
+    <span class="topic">${q.topic}</span>
+  </button>`).join('');
+
+const view = document.getElementById('view');
+function open(i) {
+  const q = QUIZ[i];
+  view.style.setProperty('--c', q.c);
+  document.getElementById('vTitle').textContent = `โจทย์ที่ ${i + 1}`;
+  document.getElementById('vStem').innerHTML = q.stem;
+  // fewer values: bigger cards; 7 values still fit one row
+  const s = q.data.length > 5 ? 'min(13vh, 11vw)' : 'min(15vh, 14vw)';
+  document.getElementById('vNums').innerHTML = q.data.map((n, k) =>
+    `<div class="num" style="--s:${s};--c:${COLORS[k % COLORS.length]};--rot:${k % 2 ? 3 : -3}deg;--d:${0.35 + k * 0.12}s">${n}</div>`).join('');
+  const img = document.getElementById('vImg');
+  img.src = 'img/' + q.img; img.alt = q.alt;
+  view.classList.remove('open'); void view.offsetWidth; view.classList.add('open');
+}
+document.getElementById('menu').addEventListener('click', e => {
+  const b = e.target.closest('.qbtn'); if (b) open(+b.dataset.i);
+});
+const close = () => view.classList.remove('open');
+document.getElementById('close').addEventListener('click', close);
+addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+</script>
+</body>
+</html>
