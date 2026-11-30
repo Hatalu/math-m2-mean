@@ -103,6 +103,17 @@ body.screen { height: 100vh; overflow: hidden; display: flex; flex-direction: co
 .sheet img { width: 100%; height: auto; display: block; box-shadow: var(--shadow); }
 .sheet figcaption { font-family: 'Mitr'; font-size: 1.3rem; text-align: center; }
 
+/* Detective + average stickers in the empty side margins of the worksheet pages */
+.scroll .wrap { z-index: 1; }
+.side { position: fixed; top: 0; bottom: 0; width: calc((100vw - 900px) / 2); pointer-events: none; z-index: 0; }
+.side-l { left: 0; }
+.side-r { right: 0; }
+.side img { position: absolute; width: clamp(90px, 8.5vw, 170px); transform: rotate(var(--rot));
+  filter: drop-shadow(0 6px 6px rgba(0,0,0,.18)); animation: side-float 3.2s ease-in-out infinite alternate var(--d); }
+@keyframes side-float { from { translate: 0 0; } to { translate: 0 -14px; } }
+@media (max-width: 1250px) { .side { display: none; } }
+@media (prefers-reduced-motion: reduce) { .side img { animation: none; } }
+
 /* Paper confetti strip used as a decorative top border */
 .bunting {
   height: 34px;
